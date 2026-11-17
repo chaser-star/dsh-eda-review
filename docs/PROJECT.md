@@ -1,6 +1,6 @@
 # dsh-eda-review —— 嘉立创EDA专业版工程审查技能（DSH Skill Bundle）
 
-> 版本 v1.1.0 ｜ 仓库 <https://github.com/chaser-star/dsh-eda-review> ｜ 许可证 Apache-2.0
+> 版本 v1.2.0 ｜ 仓库 <https://github.com/chaser-star/dsh-eda-review> ｜ 许可证 Apache-2.0
 
 ## 一句话
 
@@ -22,6 +22,7 @@
 - BOM 三方对齐：工程 ↔ 立创官方库 ↔ BOM（位号集合、封装名、引脚表）；
 - 官方 PDF 数据手册本地提取（纯 Python 标准库，按坐标还原表格）；
 - 板型/层数通用化：2/4/6+ 层自适应、盲埋孔/HDI、拼板与工艺边、表面处理。
+- 高频/射频专项（`hf-rf-review`）：阻抗与叠层核算、走线几何、匹配网络、天线净空、EMC 与去耦。
 
 ## 安装
 
