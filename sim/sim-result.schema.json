@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/chaser-star/dsh-eda-review/sim/sim-result.schema.json",
+  "title": "DSH EDA simulation result (reserved interface, schemaVersion 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "jobId", "status"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "jobId": { "type": "string", "maxLength": 64 },
+    "status": { "type": "string", "enum": ["ok", "failed", "timeout", "rejected"] },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 64 },
+        "version": { "type": "string", "maxLength": 32 }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": { "type": ["number", "string", "boolean"] }
+    },
+    "waveforms": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "maxLength": 128 },
+          "unit": { "type": "string", "maxLength": 32 },
+          "points": {
+            "type": "array",
+            "maxItems": 100000,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            }
+          },
+          "path": { "type": "string", "maxLength": 512 }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string", "maxLength": 256 }, "maxItems": 64 },
+    "artifacts": { "type": "array", "items": { "type": "string", "maxLength": 512 }, "maxItems": 32 }
+  }
+}

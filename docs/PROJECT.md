@@ -25,7 +25,7 @@
 - 高频/射频专项（`hf-rf-review`）：阻抗与叠层核算、走线几何、匹配网络、天线净空、EMC 与去耦。
 - 高速数字专项（`hs-si-review`）：等长与偏斜、串扰与回流、端接/AC 耦合、过孔 stub、PDN 目标阻抗。
 - 高压/浪涌专项（`hv-surge-review`）：爬电/间隙、隔离屏障、TVS/MOV/GDT 协调、ESD/EFT、SPICE 仿真判据。
-- 开关电源专项（`smps-review`）：拓扑计算、器件应力、环路补偿、损耗与热、SPICE/PLECS 仿真台与判据。
+- 开关电源专项（`smps-review`）：拓扑计算、器件应力、环路补偿、损耗与热、SPICE/PLECS 仿真台与判据（含 SST/MFT）。
 
 ## 安装
 

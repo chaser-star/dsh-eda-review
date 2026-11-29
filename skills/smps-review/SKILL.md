@@ -4,7 +4,7 @@ description: |
   开关电源（SMPS）设计与仿真审查：面向嘉立创EDA专业版（.epro2/.epru）工程，检查拓扑与占空比、电感/电容选型、
   器件应力与损耗、环路补偿与稳定性、保护与软启动、热设计、热回路布局，并给出 SPICE/PLECS 仿真台与判据。
   当用户要求审查 DC-DC、Buck/Boost/Flyback/Forward/LLC、开关电源环路/纹波/效率/瞬态，或要做电源仿真时使用。
-  触发词：开关电源、SMPS、DC-DC、Buck、Boost、Flyback、Forward、LLC、占空比、电感、纹波、效率、环路、补偿、相位裕度、穿越频率、负载阶跃、软启动、OCP、OVP、SPICE、LTspice、PLECS、Simulink、bode。
+  触发词：开关电源、SMPS、DC-DC、Buck、Boost、Flyback、Forward、LLC、占空比、电感、纹波、效率、环路、补偿、相位裕度、穿越频率、负载阶跃、软启动、OCP、OVP、SPICE、LTspice、PLECS、Simulink、bode、SST、固态变压器、MFT、DAB、级联 H 桥、矩阵变换器。
 ---
 
 # 开关电源（SMPS）设计与仿真审查
@@ -18,6 +18,19 @@ description: |
 | 工作模式（CCM/DCM/BCM） | 损耗与环路模型 | 按负载推断，注明 |
 | 隔离要求 | 变压器/光耦/爬电 | 见 `hv-surge-review` |
 | 器件手册（MOSFET/二极管/电感/电容） | 应力与损耗 | 标「需核实」 |
+
+## 场景速查
+
+| 拓扑/场景 | 重点检查 |
+| :--- | :--- |
+| Buck | 占空比、电感纹波、输出电容 ESR、热回路 |
+| Boost | RHP 零点、电感与开关应力、输出电容 RMS |
+| Flyback | 漏感尖峰、RCD 钳位、光耦环路、变压器饱和 |
+| Forward | 复位绕组、占空比上限、磁复位 |
+| LLC | 谐振参数、ZVS 范围、轻载增益、变压器寄生 |
+| PSFB | 移相范围、环流、ZVS 负载范围 |
+| SST | 级联 H 桥 + DAB/MFT、多级仿真、隔离与安规 |
+| 电池/储能 | 双向、充放电、保护与熔断 |
 
 ## 1. 基本计算
 
@@ -114,6 +127,15 @@ RHP 零点        f_RHP = (1 − D)² · R_load / (2π · L)     （Boost/Flybac
 - 器件参数必须来自手册；无手册标「需核实」；
 - 安规（爬电/隔离）以标准表为准，本技能只做接口提示；
 - 不得凭仿真声称「通过认证」或「效率达标」。
+
+### 9.5 固态变压器（SST）与中频变压器（MFT）
+
+- 拓扑族：AC–DC–AC（级联 H 桥 + DAB/LLC）、单级矩阵式；隔离级由 MFT 实现；
+- 关键量：MFT 频率 `f_MFT`（常见 10–100 kHz）、匝比、漏感与 DAB 移相角、ZVS 范围、`Bmax`（防饱和）；
+- 仿真：多级级联用 PLECS/Simulink；MFT 用磁模型（磁化电感、饱和、损耗）；DAB 用移相比较；
+- 判据：ZVS 范围、环流、磁通密度与温升、损耗分配；
+- 安规：隔离电压与爬电 → 见 `hv-surge-review`；
+- 外部工具交互：按 `docs/SIM-INTERFACE.md` 的 job 契约提交仿真（预留接口）。
 
 ## 10. 参考
 

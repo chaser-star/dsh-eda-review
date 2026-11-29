@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/chaser-star/dsh-eda-review/sim/sim-job.schema.json",
+  "title": "DSH EDA simulation job (reserved interface, schemaVersion 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "jobId", "skill", "analysis", "netlist"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "jobId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "skill": {
+      "type": "string",
+      "enum": ["eda-project-review", "hf-rf-review", "hs-si-review", "hv-surge-review", "smps-review"]
+    },
+    "analysis": {
+      "type": "string",
+      "enum": ["tran", "ac", "dc", "param", "sweep", "loop", "thermal", "emc"]
+    },
+    "netlist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "entry"],
+      "properties": {
+        "format": { "type": "string", "enum": ["spice", "plecs", "simulink", "native"] },
+        "entry": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "includes": { "type": "array", "items": { "type": "string", "maxLength": 512 }, "maxItems": 32 }
+      }
+    },
+    "tools": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "maxLength": 64 },
+        "version": { "type": "string", "maxLength": 32 }
+      }
+    },
+    "parameters": { "type": "object" },
+    "probes": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "maxItems": 64 },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxTimeMs": { "type": "integer", "minimum": 100, "maximum": 600000 },
+        "maxPoints": { "type": "integer", "minimum": 10, "maximum": 1000000 }
+      }
+    },
+    "expectedOutputs": { "type": "array", "items": { "type": "string", "maxLength": 128 }, "maxItems": 16 }
+  }
+}
