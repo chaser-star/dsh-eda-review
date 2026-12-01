@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "jobId": "example-buck-loop",
+  "status": "ok",
+  "tool": {
+    "name": "ltspice",
+    "version": "24.x"
+  },
+  "metrics": {
+    "phaseMarginDeg": 52.4,
+    "crossoverHz": 61000
+  },
+  "waveforms": [
+    {
+      "name": "v(out)",
+      "unit": "V",
+      "points": [
+        [0, 0],
+        [0.001, 5]
+      ]
+    }
+  ],
+  "warnings": []
+}

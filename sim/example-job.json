@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "jobId": "example-buck-loop",
+  "createdAt": "2026-12-01T10:00:00Z",
+  "skill": "smps-review",
+  "analysis": "loop",
+  "netlist": {
+    "format": "spice",
+    "entry": "netlists/buck.cir"
+  },
+  "tools": {
+    "name": "ltspice",
+    "version": "24.x"
+  },
+  "parameters": {
+    "vin": 12,
+    "vout": 5,
+    "iout": 2,
+    "fsw": 500000
+  },
+  "probes": ["v(out)", "i(l1)"],
+  "limits": {
+    "maxTimeMs": 60000,
+    "maxPoints": 200000
+  },
+  "expectedOutputs": ["phaseMarginDeg", "crossoverHz"]
+}

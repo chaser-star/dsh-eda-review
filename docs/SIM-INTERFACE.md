@@ -2,8 +2,10 @@
 
 ## 状态
 
-**预留**：本文件只定义数据结构与安全边界，尚未实现执行器。
-技能在需要实际仿真时，应按本契约产出 job（交给宿主/适配器执行），而不是自己调用工具。
+- **校验器已实现**：`lib/sim-contract.mjs`（纯函数、无 I/O），导出 `validateSimJob()` / `validateSimResult()`；
+  包入口 `./sim-contract`（`import { validateSimJob } from 'dsh-eda-review/sim-contract'`），或直接引用 `lib/sim-contract.mjs`；
+- **执行器未实现**：本文件只定义数据结构与安全边界；技能需要实际仿真时按契约产出 job，交由宿主/适配器执行；
+- 覆盖测试：`test/sim-contract.test.mjs`（已并入 `node test/run-all.mjs`）。
 
 ## 角色分工
 
