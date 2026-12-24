@@ -14,6 +14,7 @@
 - 仿真接口预留：`docs/SIM-INTERFACE.md`、`sim/*.schema.json`、`lib/sim-contract.mjs`（`validateSimJob` / `validateSimResult` / `validateSimDocument`）、示例载荷、`scripts/validate-sim.mjs` CLI、`npm run validate:sim`。
 - 能力评测：`docs/EVAL.md` 五个用例 + 实测记录（19/19 预设缺陷识别）。
 - `docs/COMPATIBILITY.md` 兼容矩阵（0.2.1-rc.3 / 0.1.5-rc.3 运行时实测）。
+- `docs/ARCHITECTURE.md` 组件/数据流/集成指南；`scripts/list-skills.mjs` 技能清单 CLI（`npm run list:skills`）。
 - 测试增至 100+ 项（含接口契约、示例载荷、降级用例）。
 
 ### 变更

@@ -4,7 +4,7 @@
 
 **只读技能包**：不联网、不写文件、不执行外部命令、无任何安装脚本。
 
-完整项目说明（定位 / 能力 / 兼容性 / 许可）见 [docs/PROJECT.md](docs/PROJECT.md)。
+完整项目说明（定位 / 能力 / 兼容性 / 许可）见 [docs/PROJECT.md](docs/PROJECT.md)。集成指南（组件 / 数据流 / 扩展点）见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 能力
 

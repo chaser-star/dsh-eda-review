@@ -58,6 +58,7 @@
   },
   "scripts": {
     "test": "node test/run-all.mjs",
-    "validate:sim": "node scripts/validate-sim.mjs"
+    "validate:sim": "node scripts/validate-sim.mjs",
+    "list:skills": "node scripts/list-skills.mjs"
   }
 }
