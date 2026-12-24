@@ -1,7 +1,7 @@
 {
   "name": "dsh-eda-review",
   "version": "1.2.0",
-  "description": "嘉立创EDA专业版工程文件（.epro2/.epru）解析与电路/图形审查技能：权威网表重建、引脚核对、PCB几何检查",
+  "description": "嘉立创EDA专业版（.epro2/.epru）工程审查技能包：通用审查、射频/高频、高速数字 SI、高压安规与浪涌、开关电源仿真（含 SST）；只读 Skill Bundle",
   "type": "module",
   "main": "index.js",
   "exports": {
@@ -16,6 +16,7 @@
     "cordis.patch.yml",
     "skills",
     "sim",
+    "scripts",
     "README.md",
     "LICENSE",
     "NOTICE",
@@ -56,6 +57,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "test": "node test/run-all.mjs"
+    "test": "node test/run-all.mjs",
+    "validate:sim": "node scripts/validate-sim.mjs"
   }
 }

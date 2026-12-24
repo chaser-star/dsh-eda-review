@@ -1,6 +1,6 @@
 # dsh-eda-review
 
-嘉立创EDA专业版（EasyEDA Pro）工程文件（`.epro2` / `.epru`）解析与电路/图形审查技能，打包为标准 DSH（DeepSeek Harness）Skill Bundle。
+嘉立创EDA专业版（EasyEDA Pro）工程文件（`.epro2` / `.epru`）审查技能包，打包为标准 DSH（DeepSeek Harness）Skill Bundle。含 5 个技能：通用工程审查、射频/高频（RF）、高速数字 SI/PI、高压安规与浪涌、开关电源（SMPS，含 SST/MFT）。
 
 **只读技能包**：不联网、不写文件、不执行外部命令、无任何安装脚本。
 
@@ -88,7 +88,7 @@ dsh-eda-review-plugin/
 ├─ lib/frontmatter.mjs   # frontmatter 解析（yaml 优先，内置兜底）
 ├─ cordis.patch.yml      # bundle 补丁：insert 唯一 entry
 ├─ skills/eda-project-review/SKILL.md
-├─ test/                 # run-all + 6 套测试（共 100 项）
+├─ test/                 # run-all + 6 套测试（共 103 项）
 ├─ docs/                 # TESTING / MARKETPLACE / candidate-entry
 ├─ README.md  SECURITY.md  LICENSE
 ```
@@ -96,11 +96,11 @@ dsh-eda-review-plugin/
 ## 开发与测试
 
 ```powershell
-npm test                                              # 单进程全量 100 项
+npm test                                              # 单进程全量 103 项
 node --experimental-test-coverage test/run-all.mjs    # 覆盖率
 ```
 
-测试体系（三轮，见 [docs/TESTING.md](docs/TESTING.md)）：契约 11 + 安全 9 + 黄金用例 39 + 差分精度 300 例（误差 **0.00%** < 5%）+ 健壮性 19 + 仿真接口 19；行覆盖率 96.77%、分支 89.31%。
+测试体系（三轮，见 [docs/TESTING.md](docs/TESTING.md)）：契约 11 + 安全 9 + 黄金用例 39 + 差分精度 300 例（误差 **0.00%** < 5%）+ 健壮性 19 + 仿真接口 22；行覆盖率 97.18%、分支 89.97%。
 
 ## 兼容性
 

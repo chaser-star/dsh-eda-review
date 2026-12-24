@@ -2,7 +2,8 @@
 /**
  * dsh-eda-review — read-only DSH Skill bundle.
  *
- * Registers the packaged skills/eda-project-review/SKILL.md on ctx.skills.
+ * Registers every packaged skills/<name>/SKILL.md (five EDA review skills)
+ * on ctx.skills.
  * Safety posture: no writes, no network, no child processes, no eval, and no
  * lifecycle scripts. The only I/O is reading bundled SKILL.md files.
  */

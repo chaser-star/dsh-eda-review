@@ -2,7 +2,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { validateSimJob, validateSimResult } from '../lib/sim-contract.mjs'
+import {
+  validateSimJob,
+  validateSimResult,
+  detectSimKind,
+  validateSimDocument,
+} from '../lib/sim-contract.mjs'
 
 function validJob(overrides = {}) {
   return {
@@ -155,4 +160,25 @@ test('sim-contract: bundled example payloads validate', () => {
   const resultCheck = validateSimResult(result)
   assert.equal(jobCheck.ok, true, JSON.stringify(jobCheck.errors))
   assert.equal(resultCheck.ok, true, JSON.stringify(resultCheck.errors))
+})
+
+test('sim-contract: detectSimKind identifies job and result documents', () => {
+  assert.equal(detectSimKind(validJob()), 'job')
+  assert.equal(detectSimKind(validResult()), 'result')
+  assert.equal(detectSimKind({}), undefined)
+  assert.equal(detectSimKind(null), undefined)
+})
+
+test('sim-contract: validateSimDocument dispatches by kind', () => {
+  assert.equal(validateSimDocument(validJob()).ok, true)
+  assert.equal(validateSimDocument(validResult()).ok, true)
+  const bad = validateSimDocument({ hello: 'world' })
+  assert.equal(bad.ok, false)
+  assert.equal(bad.kind, undefined)
+})
+
+test('sim-contract: validateSimDocument flags invalid job content', () => {
+  const check = validateSimDocument({ ...validJob(), jobId: 'bad id with spaces' })
+  assert.equal(check.ok, false)
+  assert.equal(check.kind, 'job')
 })
