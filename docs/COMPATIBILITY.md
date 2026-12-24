@@ -4,19 +4,19 @@
 
 ## 结论
 
-所需扩展点（`ctx.skills.registerProvider` + 相同 provider 字段）在 **0.0.1-rc.5（最早发布版本）到 0.2.1-rc.3（当前）** 的全部已发布版本中均存在，provider 字段处理在 0.1.0-rc.2 与 0.1.5-rc.3 中逐项一致。运行时实测覆盖 0.2.1-rc.3 与 0.1.5-rc.3；其余版本为包级代码检查证据。
+所需扩展点（`ctx.skills.registerProvider` + 相同 provider 字段）在 **0.0.1-rc.5（最早发布版本）到 0.2.1-rc.3（当前）** 的全部已发布版本中均存在，provider 字段处理在 0.1.0-rc.2 与 0.1.5-rc.3 中逐项一致。运行时实测覆盖 0.2.1-rc.3 与 0.1.5-rc.3；其余版本为包级代码检查证据。**v1.2.0 已于 2026-12-25 对 0.2.1-rc.3 与 0.1.5-rc.3 复测通过（5 个技能全部加载）。**
 
 | DSH 版本 | 安装 | 配置组装 | 模块加载 / 技能注册 | 证据类型 |
 | :--- | :--- | :--- | :--- | :--- |
-| `0.2.1-rc.3` | ✅ link 安装到一次性 Profile | ✅ `--dump-config` 出现 `dsh-eda-review` 条目 | ✅ `list()` 返回 `eda-project-review`、`get()` 返回技能内容（v1.1.0 复测 25,875 字节，含 §15）；**`yaml` 缺失仍正常** | 真实安装实测（v1.0.0 与 v1.1.0 复测；公开报告：[讨论 #10916](https://github.com/deepseek-ai/deepseek-harness/discussions/10916)） |
-| `0.1.5-rc.3` | ✅ link 安装到一次性 Profile（旧 CLI 自带 pnpm v12） | ✅ `--dump-config` 出现 `dsh-eda-review` 条目 | ✅ Node 24 下模块加载：`list()` → `eda-project-review`，`get()` 返回 25,875 字节（v1.1.0）；**`yaml` 缺失仍正常** | 运行时实测（2026-10-25，一次性 `DSH_HOME`） |
+| `0.2.1-rc.3` | ✅ link 安装到一次性 Profile | ✅ `--dump-config` 出现 `dsh-eda-review` 条目 | ✅ `list()` 返回 5 个技能（eda-project-review / hf-rf-review / hs-si-review / hv-surge-review / smps-review）；v1.2.0 复测 25,875 B 等；**`yaml` 缺失仍正常** | 真实安装实测（v1.0.0 / v1.1.0 / v1.2.0 复测；公开报告：[讨论 #10916](https://github.com/deepseek-ai/deepseek-harness/discussions/10916)） |
+| `0.1.5-rc.3` | ✅ link 安装到一次性 Profile（旧 CLI 自带 pnpm v12） | ✅ `--dump-config` 出现 `dsh-eda-review` 条目 | ✅ Node 24 下模块加载：`list()` → 5 个技能（v1.2.0，1.2.0 版本号）；**`yaml` 缺失仍正常** | 运行时实测（2026-10-25 v1.1.0；2026-12-25 v1.2.0 复测） |
 | `0.1.2-rc.1` | — | — | ✅ `registerProvider` 存在 | 包级代码检查 |
 | `0.1.0-rc.2` | — | — | ✅ `registerProvider` 存在；六项 provider 字段处理计数与 0.1.5-rc.3 完全一致 | 包级代码检查 |
 | `0.0.1-rc.5`（最早发布） | — | — | ✅ `registerProvider` 存在 | 包级代码检查 |
 
 真实安装实测命令与输出见 `docs/TESTING.md` 与本节末尾的复现步骤。
 
-每次发版（含技能内容变更）需对当前运行时重跑一次安装 + 冒烟，避免把旧版本的证据当作新版本的证据；v1.1.0 已完成复测。
+每次发版（含技能内容变更）需对当前运行时重跑一次安装 + 冒烟，避免把旧版本的证据当作新版本的证据；v1.1.0 与 v1.2.0 已完成复测（v1.2.0：0.2.1-rc.3 + 0.1.5-rc.3，均列出 5 个技能）。
 
 ## 插件使用的宿主契约
 
