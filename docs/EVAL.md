@@ -1,12 +1,12 @@
 # EVAL — 技能能力评测用例
 
-评测对象：`hf-rf-review`（射频/微波）与 `hs-si-review`（高速数字 SI/PI）。
+评测对象：`hf-rf-review` / `hs-si-review` / `hv-surge-review` / `smps-review`。
 目的：验证技能能否在具体工程场景中**抓出预设缺陷、判对严重度、不臆造结论**。
 
 ## 运行方式
 
-1. 切到草稿分支并重启 DSH（让技能加载）：
-   `git -C D:\plugin\dsh-eda-review-plugin checkout wip/hf-rf-review`
+1. 确认技能已加载（发布版在 `main`），必要时重启 DSH：
+   `git -C D:\plugin\dsh-eda-review-plugin checkout main`
 2. 把下方「输入」原样交给模型（不要给答案表），要求它按技能给出审查报告；
 3. 按「评分标准」逐条核对输出。
 
